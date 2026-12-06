@@ -140,6 +140,12 @@ public class TrialLogger : MonoBehaviour
         pendingRow = null;
     }
 
+    // stopping Play with an unsaved trial should not lose it
+    void OnDestroy()
+    {
+        SavePending("");
+    }
+
     // small text in the corner, so the experimenter sees the current state
     void OnGUI()
     {
