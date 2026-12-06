@@ -1,20 +1,21 @@
 using UnityEngine;
 
-// adds small random shake to a controller, to test how selection techniques handle tremor
+// gives a small smooth random tilt, used to fake a trembling hand
 public class TremorSimulator : MonoBehaviour
 {
     public bool tremorEnabled = false;
-    public Transform target;
     public float rotationAmount = 3f;
 
-    void LateUpdate()
+    // RaySmoother adds this to the controller rotation every frame
+    public Quaternion Offset()
     {
         if (!tremorEnabled)
-            return;
+            return Quaternion.identity;
 
+        // perlin noise changes smoothly, so it feels more like a real hand than pure random
         float noiseX = (Mathf.PerlinNoise(Time.time * 10f, 0f) - 0.5f) * rotationAmount;
         float noiseY = (Mathf.PerlinNoise(0f, Time.time * 10f) - 0.5f) * rotationAmount;
 
-        target.Rotate(noiseX, noiseY, 0f, Space.Self);
+        return Quaternion.Euler(noiseX, noiseY, 0f);
     }
 }

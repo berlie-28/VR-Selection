@@ -9,9 +9,18 @@ public class KeypadGrid : MonoBehaviour
     public TextMeshPro display;
 
     List<int> enteredDigits = new List<int>();
+    TrialLogger logger;
+
+    void Awake()
+    {
+        logger = FindFirstObjectByType<TrialLogger>();
+    }
 
     public void EnterDigit(int digit)
     {
+        // a wrong key is any digit that is not the next one in the PIN
+        logger.DigitPressed(digit != targetPin[enteredDigits.Count] - '0');
+
         enteredDigits.Add(digit);
         UpdateDisplay();
 
@@ -41,6 +50,7 @@ public class KeypadGrid : MonoBehaviour
 
         bool correct = entered == targetPin;
         Debug.Log(correct ? "Correct PIN!" : "Wrong PIN, try again.");
+        logger.PinChecked(correct);
 
         if (display != null)
             display.text = correct ? "Correct!" : "Wrong";

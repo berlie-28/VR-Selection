@@ -62,7 +62,7 @@ public class DwellSelector : MonoBehaviour
 
             if (progress >= dwellTime)
             {
-                buttonKey.Press();
+                buttonKey.Activate();
                 progress = 0;
                 hovering = false;
             }

@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 62682750}
   - component: {fileID: 62682749}
-  - component: {fileID: 62682752}
   - component: {fileID: 62682751}
   m_Layer: 0
   m_Name: GameManager
@@ -177,27 +176,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 62682748}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6536f2751447f4d91911bd0a7274d542, type: 3}
+  m_Script: {fileID: 11500000, guid: 99cb74007dce54c5cb3ce1b9378d1bb3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TremorSimulator
-  tremorEnabled: 1
-  target: {fileID: 512008653}
-  rotationAmount: 3
---- !u!114 &62682752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 62682748}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6536f2751447f4d91911bd0a7274d542, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TremorSimulator
-  tremorEnabled: 0
-  target: {fileID: 512008652}
-  rotationAmount: 3
+  m_EditorClassIdentifier: Assembly-CSharp::TrialLogger
+  participantId: P01
+  technique: 0
+  filterSamples: 30
+  smoother: {fileID: 997630604}
+  tremor: {fileID: 997630605}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,9 +552,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3074471628601745017, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_CastOrigin
+      value: 
+      objectReference: {fileID: 997630603}
+    - target: {fileID: 3074471628601745017, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_EnableStabilization
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3183670378695798404, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_TransformToFollow
-      value:
+      value: 
       objectReference: {fileID: 997630603}
     - target: {fileID: 6693052528577237899, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_UpdateType
@@ -590,11 +584,6 @@ Transform:
 --- !u!4 &512008652 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1670256625, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-  m_PrefabInstance: {fileID: 512008650}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &512008653 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 202364688, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
   m_PrefabInstance: {fileID: 512008650}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &644091141
@@ -714,6 +703,7 @@ GameObject:
   m_Component:
   - component: {fileID: 997630603}
   - component: {fileID: 997630604}
+  - component: {fileID: 997630605}
   m_Layer: 0
   m_Name: FilteredRayOrigin_Right
   m_TagString: Untagged
@@ -749,7 +739,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaySmoother
   source: {fileID: 512008652}
+  tremor: {fileID: 997630605}
   sampleCount: 5
+--- !u!114 &997630605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 997630602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6536f2751447f4d91911bd0a7274d542, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TremorSimulator
+  tremorEnabled: 0
+  rotationAmount: 3
 --- !u!1001 &1637630263
 PrefabInstance:
   m_ObjectHideFlags: 0

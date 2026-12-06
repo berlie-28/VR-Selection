@@ -8,6 +8,7 @@ public class ButtonKey : MonoBehaviour
     public Color restColor = new Color(0.85f, 0.85f, 0.85f);
     public Color pressColor = new Color(0.25f, 0.25f, 0.25f);
     public float hoverScale = 1.15f;
+    public bool selectEnabled = true;
 
     Renderer buttonRenderer;
     Vector3 normalScale;
@@ -40,8 +41,15 @@ public class ButtonKey : MonoBehaviour
             buttonRenderer.material.color = Color.Lerp(restColor, pressColor, t);
     }
 
-    // called by whichever selection technique is active (ray, dwell and so on)
+    // the trigger press comes here, it is ignored while the current technique is dwell
     public void Press()
+    {
+        if (selectEnabled)
+            Activate();
+    }
+
+    // dwell calls this directly, so it still works when the trigger is turned off
+    public void Activate()
     {
         keypad.EnterDigit(digit);
 

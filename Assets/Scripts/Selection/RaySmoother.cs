@@ -5,6 +5,7 @@ using UnityEngine;
 public class RaySmoother : MonoBehaviour
 {
     public Transform source;
+    public TremorSimulator tremor;
     public int sampleCount = 5;
 
     Queue<Quaternion> recentRotations = new Queue<Quaternion>();
@@ -13,8 +14,13 @@ public class RaySmoother : MonoBehaviour
     {
         transform.position = source.position;
 
-        recentRotations.Enqueue(source.rotation);
-        if (recentRotations.Count > sampleCount)
+        Quaternion rotation = source.rotation;
+        if (tremor != null)
+            rotation *= tremor.Offset();
+
+        // 1 sample means no smoothing at all, the ray follows the shaky hand as it is
+        recentRotations.Enqueue(rotation);
+        while (recentRotations.Count > Mathf.Max(1, sampleCount))
             recentRotations.Dequeue();
 
         transform.rotation = AverageRotation();
